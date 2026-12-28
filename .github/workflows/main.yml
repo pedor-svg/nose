@@ -37,9 +37,9 @@ jobs:
           pip install Pillow
           python3 -c 'from PIL import Image; Image.open("logo-redondos.png").convert("RGBA").resize((512, 512)).save("app/icon.png")'
 
-      - name: Configurar Ícono Adaptativo en config.xml
+      - name: Configurar Ícono en config.xml
         run: |
-          sed -i 's|</widget>|    <platform name="android">\n        <icon background="icon.png" foreground="icon.png" src="icon.png" />\n    </platform>\n</widget>|' app/config.xml
+          sed -i 's|</widget>|    <platform name="android">\n        <icon src="icon.png" />\n        <icon background="#FFFFFF" foreground="icon.png" />\n    </platform>\n</widget>|' app/config.xml
 
       - name: Compilar APK
         run: |
