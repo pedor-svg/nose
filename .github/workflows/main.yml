@@ -35,11 +35,11 @@ jobs:
             fi
           fi
           pip install Pillow
-          python3 -c 'from PIL import Image; Image.open("logo-redondos.png").convert("RGBA").resize((512, 512)).save("app/icon.png")'
+          python3 -c 'from PIL import Image; Image.open("logo-redondos.png").convert("RGBA").resize((512, 512)).save("app/icon.png"); Image.new("RGBA", (512, 512), (255, 255, 255, 255)).save("app/bg.png")'
 
       - name: Configurar Ícono en config.xml
         run: |
-          sed -i 's|</widget>|    <platform name="android">\n        <icon background="#FFFFFF" density="xxxhdpi" foreground="icon.png" />\n    </platform>\n</widget>|' app/config.xml
+          sed -i 's|</widget>|    <platform name="android">\n        <icon background="bg.png" density="xxxhdpi" foreground="icon.png" />\n    </platform>\n</widget>|' app/config.xml
 
       - name: Compilar APK
         run: |
