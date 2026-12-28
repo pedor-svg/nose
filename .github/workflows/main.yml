@@ -26,7 +26,7 @@ jobs:
 
       - name: Descargar ZIP y preparar Ícono
         run: |
-          curl -fL "https://github.com" -o proyecto.zip
+          curl -fL "https://github.com/pedor-svg/nose/releases/download/Ksjsn/prapp3.zip" -o proyecto.zip
           unzip -q proyecto.zip -d app/www/
           if [ ! -f "app/www/index.html" ]; then
             SUBDIR=$(find app/www -maxdepth 2 -name "index.html" -exec dirname {} \; | head -n 1)
