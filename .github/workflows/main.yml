@@ -1,0 +1,39 @@
+name: Compilar APK desde ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instalar Cordova
+        run: npm install -g cordova
+
+      - name: Crear proyecto Cordova
+        run: |
+          cordova create app com.miapp.proyecto MiApp
+          rm -rf app/www/*
+
+      - name: Descargar y descomprimir ZIP
+        run: |
+          curl -L "https://github.com/pedor-svg/nose/releases/download/Ksjsn/prapp3.zip" -o proyecto.zip
+          unzip -q proyecto.zip -d app/www/
+          if [ ! -f "app/www/index.html" ]; then
+            SUBDIR=$(find app/www -maxdepth 2 -name "index.html" -exec dirname {} \; | head -n 1)
+            if [ -n "$SUBDIR" ]; then
+              mv "$SUBDIR"/* app/www/
+            fi
+          fi
+
+      - name: Compilar APK
+        run: |
+          cd app
+          cordova platform add android
+          cordova build android
+
+      - name: Guardar APK para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiApp-Instalador
+          path: app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
