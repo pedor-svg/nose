@@ -35,7 +35,7 @@ jobs:
             fi
           fi
           pip install Pillow
-          python3 -c 'from PIL import Image; Image.open("logo-redondos.png").convert("RGBA").resize((512, 512)).save("app/icon.png"); Image.new("RGBA", (512, 512), (255, 255, 255, 255)).save("app/bg.png")'
+          python3 -c 'from PIL import Image; logo = Image.open("logo-redondos.png").convert("RGBA").resize((320, 320)); canvas = Image.new("RGBA", (512, 512), (0, 0, 0, 0)); canvas.paste(logo, (96, 96), logo); canvas.save("app/icon.png"); Image.new("RGBA", (512, 512), (255, 255, 255, 255)).save("app/bg.png")'
 
       - name: Configurar Ícono en config.xml
         run: |
