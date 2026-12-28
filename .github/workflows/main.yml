@@ -18,10 +18,10 @@ jobs:
 
       - name: Crear proyecto Cordova
         run: |
-          cordova create app com.miapp.proyecto MiApp
+          cordova create app com.miapp.proyecto "PR App"
           rm -rf app/www/*
 
-      - name: Descargar y descomprimir ZIP
+      - name: Descargar ZIP e Ícono
         run: |
           curl -L "https://github.com/pedor-svg/nose/releases/download/Ksjsn/prapp3.zip" -o proyecto.zip
           unzip -q proyecto.zip -d app/www/
@@ -31,6 +31,11 @@ jobs:
               mv "$SUBDIR"/* app/www/
             fi
           fi
+          curl -L "https://private-user-images.githubusercontent.com/353108328/762770919-705b4574-a106-4ad1-8bca-2aac98e6dd19.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTg0ODI2MDQsIm5iZiI6MTc5ODQ4MjMwNCwicGF0aCI6Ii8zNTMxMDgzMjgvNzYyNzcwOTE5LTcwNWI0NTc0LWExMDYtNGFkMS04YmNhLTJhYWM5OGU2ZGQxOS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjI4JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIyOFQxODI1MDRaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1iYTYyNjM5NzZjNTAxMDYxNTUyODM3NWJiNzE0OTg1OGM3MGM1NjgyMjkzZmJhOGQxYTg2ZDVmODdjN2JhYzQwJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.qs4ghwRympdLWGfV8g9J2VxWUq8ZYKF9dh8no2AhQv0" -o app/icon.png
+
+      - name: Configurar Ícono en config.xml
+        run: |
+          sed -i 's|</widget>|    <icon src="icon.png" />\n</widget>|' app/config.xml
 
       - name: Compilar APK
         run: |
