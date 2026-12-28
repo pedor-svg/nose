@@ -19,7 +19,6 @@ jobs:
         run: |
           curl -L "https://github.com/pedor-svg/nose/releases/download/Ksjsn/prapp3.zip" -o proyecto.zip
           unzip -q proyecto.zip -d app/www/
-          # Si el zip tenía una carpeta adentro, mueve todo a la raíz de www
           if [ ! -f "app/www/index.html" ]; then
             SUBDIR=$(find app/www -maxdepth 2 -name "index.html" -exec dirname {} \; | head -n 1)
             if [ -n "$SUBDIR" ]; then
